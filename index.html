@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТАМБУЛ KEBAB</title>
+<style>
+body{font-family:Arial;background:#f7f1e8;margin:0;color:#29231c}
+header{background:#29231c;color:white;text-align:center;padding:25px}
+h1{color:#f4bd58}
+main{max-width:600px;margin:auto;padding:15px}
+section{background:white;padding:18px;margin:15px 0;border-radius:14px}
+button{background:#a85d20;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<header>
+<h1>СТАМБУЛ KEBAB</h1>
+Вкусная еда с доставкой по Тюмени
+</header>
+<main>
+<section>
+<h2>Выберите филиал</h2>
+<select id="branch">
+<option>Филиал №1</option>
+<option>Филиал №2</option>
+</select>
+</section>
+<section>
+<h2>Наше меню</h2>
+<p>🍗 Куриный кебаб — 350 ₽</p>
+<button onclick="add()">Добавить в корзину</button>
+</section>
+<section>
+<h2>Корзина</h2>
+<p id="cart">Пока пусто</p>
+<p>Итого: <b id="total">0</b> ₽</p>
+</section>
+<section>
+<h2>Доставка</h2>
+<input id="name" placeholder="Ваше имя">
+<input id="phone" placeholder="Телефон">
+<select id="delivery">
+<option>Домой</option>
+<option>В офис</option>
+</select>
+<input id="address" placeholder="Адрес доставки">
+<button onclick="order()">Подтвердить заказ</button>
+<p id="result"></p>
+</section>
+</main>
+<script>
+let count=0;
+function add(){
+count++;
+document.getElementById("cart").innerText="Куриный кебаб × "+count;
+document.getElementById("total").innerText=count*350;
+}
+function order(){
+let n=document.getElementById("name").value;
+let p=document.getElementById("phone").value;
+let a=document.getElementById("address").value;
+if(!count||!n||!p||!a){alert("Заполните все поля и добавьте блюдо");return;}
+let t="СТАМБУЛ KEBAB\n"+document.getElementById("branch").value+"\nКуриный кебаб × "+count+"\nИтого: "+count*350+" ₽\nИмя: "+n+"\nТелефон: "+p+"\nДоставка: "+document.getElementById("delivery").value+"\nАдрес: "+a;
+document.getElementById("result").innerText=t;
+navigator.clipboard?.writeText(t);
+}
+</script>
+</body>
+</html>
