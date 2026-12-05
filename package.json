@@ -1,0 +1,12 @@
+{
+  "name": "istanbul-kebab-order",
+  "version": "1.0.0",
+  "description": "СТАМБУЛ KEBAB order server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
