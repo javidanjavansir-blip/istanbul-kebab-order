@@ -251,7 +251,25 @@ Object.keys(cart).forEach(id=>{
 text+="\nИтого за товары: "+total+" ₽";
 text+="\nДоставка: уточняется отдельно";
 const comment=document.getElementById("comment").value.trim();
-if(comment)text+="\nКомментарий: "+comment;
+if(comment)text+="\nКомментарий: "+comment;  
+  fetch("/api/order", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ text: text })
+})
+.then(async response => {
+  if (!response.ok) {
+    throw new Error("Sifariş göndərilmədi");
+  }
+  alert("Sifariş MAX-a göndərildi!");
+})
+.catch(error => {
+  alert("Sifariş göndərilmədi. Zəhmət olmasa, telefonla əlaqə saxlayın.");
+  console.error(error);
+});
+--
 document.getElementById("orderText").textContent=text;
 document.getElementById("result").style.display="block";
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
