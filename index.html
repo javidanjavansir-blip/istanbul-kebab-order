@@ -233,47 +233,60 @@ document.getElementById("total").textContent=total;
 }
 
 function sendOrder(){
-if(Object.keys(cart).length===0){alert("Добавьте товары в корзину");return}
-const customer=document.getElementById("customer").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const address=document.getElementById("address").value.trim();
-if(!customer||!phone||!address){alert("Заполните имя, телефон и адрес доставки");return}
-let total=0;
-let text="СТАМБУЛ KEBAB — НОВЫЙ ЗАКАЗ\n";
-text+="Филиал: "+document.getElementById("branch").value+"\n";
-text+="Имя: "+customer+"\nТелефон: "+phone+"\nАдрес: "+address+"\n\nЗаказ:\n";
-Object.keys(cart).forEach(id=>{
-  const item=getProduct(id);
-  const sum=item[2]*cart[id];
-  total+=sum;
-  text+=item[0]+" ("+item[1]+") × "+cart[id]+" = "+sum+" ₽\n";
-});
-text+="\nИтого за товары: "+total+" ₽";
-text+="\nДоставка: уточняется отдельно";
-const comment=document.getElementById("comment").value.trim();
-if(comment)text+="\nКомментарий: "+comment;  
-  fetch("/api/order", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({ text: text })
-})
-.then(async response => {
-  if (!response.ok) {
-    throw new Error("Sifariş göndərilmədi");
-  }
-  alert("Sifariş MAX-a göndərildi!");
-})
-.catch(error => {
-  alert("Sifariş göndərilmədi. Zəhmət olmasa, telefonla əlaqə saxlayın.");
-  console.error(error);
-});
---
-document.getElementById("orderText").textContent=text;
-document.getElementById("result").style.display="block";
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  if(Object.keys(cart).length===0){
+    alert("Добавьте товары в корзину");
+    return;
+  }
+
+  const customer=document.getElementById("customer").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const address=document.getElementById("address").value.trim();
+
+  if(!customer||!phone||!address){
+    alert("Заполните имя, телефон и адрес доставки");
+    return;
+  }
+
+  let total=0;
+  let text="СТАМБУЛ KEBAB — НОВЫЙ ЗАКАЗ\n";
+  text+="Филиал: "+document.getElementById("branch").value+"\n";
+  text+="Имя: "+customer+"\nТелефон: "+phone+"\nАдрес: "+address+"\n\nЗаказ:\n";
+
+  Object.keys(cart).forEach(id=>{
+    const item=getProduct(id);
+    if(!item)return;
+    const sum=item[2]*cart[id];
+    total+=sum;
+    text+=item[0]+" ("+item[1]+") × "+cart[id]+" = "+sum+" ₽\n";
+  });
+
+  text+="\nИтого за товары: "+total+" ₽";
+  text+="\nДоставка: уточняется отдельно";
+
+  const comment=document.getElementById("comment").value.trim();
+  if(comment)text+="\nКомментарий: "+comment;
+
+  document.getElementById("orderText").textContent=text;
+  document.getElementById("result").style.display="block";
+
+  fetch("/api/order",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text:text})
+  })
+  .then(response=>{
+    if(!response.ok)throw new Error("Ошибка отправки");
+    alert("Заказ отправлен в MAX!");
+  })
+  .catch(error=>{
+    alert("Заказ не отправлен. Позвоните нам.");
+    console.error(error);
+  });
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
+
+--
 
 function copyOrder(){
 const text=document.getElementById("orderText").textContent;
