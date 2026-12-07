@@ -2,83 +2,78 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>СТАМБУЛ KEBAB — Заказ еды</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2ed;color:#242424;font-family:Arial,sans-serif}
-header{background:#202020;color:white;text-align:center;padding:24px 14px}
-header h1{color:#f4b52b;margin:0;font-size:29px}
-header p{margin:8px 0 0}
-main{max-width:850px;margin:auto;padding:14px}
-h2{font-size:21px;margin-top:25px;border-bottom:2px solid #e3a91e;padding-bottom:8px}
-h3{font-size:17px;margin:16px 0 8px}
-.product{background:white;border-radius:12px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 6px #0000000c}
+body{margin:0;background:#f5f1e9;color:#252525;font-family:Arial,sans-serif}
+header{background:#171717;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;color:#f2b632;font-size:30px}
+header p{margin:8px 0 0;color:#eee}
+main{max-width:850px;margin:auto;padding:15px}
+h2{background:#242424;color:#f2b632;padding:13px;border-radius:9px;font-size:19px}
+.product{background:white;border-radius:10px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 7px #0000000c}
 .info{flex:1}
-.name{font-weight:bold}
-.detail{font-size:13px;color:#777;margin-top:5px}
-.price{font-weight:bold;white-space:nowrap}
-.controls{display:flex;align-items:center;gap:8px}
-.controls button,.action{border:0;border-radius:8px;background:#e5a91e;color:#222;font-weight:bold;padding:9px 13px;cursor:pointer}
-.controls button{font-size:18px}
-.qty{min-width:18px;text-align:center;font-weight:bold}
-.panel{background:white;padding:16px;border-radius:12px;margin:16px 0}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:7px 0 13px;font-size:16px}
+.name{font-weight:bold;font-size:16px}
+.detail{font-size:13px;color:#777;margin-top:4px}
+.price{font-weight:bold;color:#a65d00;margin-top:7px}
+.controls{display:flex;align-items:center;gap:12px}
+button{border:0;border-radius:8px;background:#e8a923;color:#171717;font-weight:bold;padding:10px 14px;font-size:18px;cursor:pointer}
+button:active{transform:scale(.96)}
+.qty{min-width:16px;text-align:center;font-weight:bold}
+.panel{background:white;border-radius:12px;padding:17px;margin:18px 0;box-shadow:0 2px 8px #00000010}
+.panel h2{margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
 label{font-weight:bold;font-size:14px}
-.action{width:100%;font-size:16px;padding:14px;margin-top:8px}
-.cartline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee}
-.total{font-size:21px;font-weight:bold;text-align:right;margin-top:14px}
-.note{font-size:13px;color:#777;line-height:1.5}
-footer{text-align:center;padding:25px;color:#777}
+.primary{width:100%;background:#198754;color:white;font-size:17px;padding:15px}
+.cartline{padding:8px 0;border-bottom:1px solid #eee}
+.total{font-size:22px;font-weight:bold;margin:15px 0}
+#result{display:none;white-space:pre-wrap;background:#f5f5f5;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>СТАМБУЛ KEBAB</h1>
-<p>Свежая еда с доставкой в Тюмени</p>
+<p>Свежая еда с доставкой</p>
+<p>Тюмень · Минская, 11</p>
 </header>
 
 <main>
-<div class="panel">
-<label>Выберите филиал</label>
-<select id="branch">
-<option>Филиал №1 — Минская, 11</option>
-<option>Филиал №2 — скоро открытие</option>
-</select>
-<p class="note">Доставка. Самовывоза нет.</p>
-</div>
-
 <div id="menu"></div>
 
 <section class="panel">
-<h2>🛒 Корзина</h2>
+<h2>🛒 ВАША КОРЗИНА</h2>
 <div id="cart">Пока корзина пуста</div>
 <div class="total">Итого: <span id="total">0</span> ₽</div>
 </section>
 
 <section class="panel">
-<h2>Данные для доставки</h2>
+<h2>📍 ОФОРМЛЕНИЕ ЗАКАЗА</h2>
+
+<label>Филиал</label>
+<select id="branch">
+<option>Минская, 11</option>
+</select>
+
 <label>Ваше имя</label>
 <input id="customer" placeholder="Введите имя">
 
-<label>Номер телефона</label>
+<label>Телефон</label>
 <input id="phone" type="tel" placeholder="+7">
 
 <label>Адрес доставки</label>
-<textarea id="address" rows="2" placeholder="Улица, дом, квартира"></textarea>
+<input id="address" placeholder="Улица, дом, квартира">
 
 <label>Комментарий к заказу</label>
-<textarea id="comment" rows="2" placeholder="Подъезд, этаж, пожелания..."></textarea>
+<textarea id="comment" rows="3" placeholder="Пожелания к заказу"></textarea>
 
-<button class="action" onclick="sendOrder()">Сформировать заказ</button>
-<p class="note">После формирования заказа можно скопировать его текст и отправить кафе. Автоматическая отправка пока не подключена.</p>
-</section>
+<button class="primary" onclick="sendOrder()">ОФОРМИТЬ ЗАКАЗ</button>
 
-<section class="panel" id="result" style="display:none">
-<h2>Ваш заказ</h2>
-<pre id="orderText" style="white-space:pre-wrap;font-family:Arial"></pre>
-<button class="action" onclick="copyOrder()">Скопировать заказ</button>
+<div id="result">
+<h3>Ваш заказ</h3>
+<div id="orderText"></div>
+</div>
 </section>
 </main>
 
@@ -166,43 +161,54 @@ const products = [
 ]}
 ];
 
-let cart = {};
+let cart={};
 
 function key(name,detail){return name+"|"+detail}
 
 function renderMenu(){
 const menu=document.getElementById("menu");
+menu.innerHTML="";
 products.forEach(section=>{
-  const title=document.createElement("h2");
-  title.textContent=section.cat;
-  menu.appendChild(title);
-  section.items.forEach(item=>{
-   const [name,detail,price]=item;
-   const id=key(name,detail);
-   const row=document.createElement("div");
-   row.className="product";
-   row.innerHTML=`
-    <div class="info">
-     <div class="name">${name}</div>
-     <div class="detail">${detail}</div>
-     <div class="price">${price} ₽</div>
-    </div>
-    <div class="controls">
-     <button onclick="changeQty('${id.replace(/'/g,"\\'")}',-1)">−</button>
-     <span class="qty" id="qty-${encodeURIComponent(id)}">0</span>
-     <button onclick="changeQty('${id.replace(/'/g,"\\'")}',1)">+</button>
-    </div>`;
-   menu.appendChild(row);
-  });
+const title=document.createElement("h2");
+title.textContent=section.cat;
+menu.appendChild(title);
+section.items.forEach(item=>{
+const [name,detail,price]=item;
+const id=key(name,detail);
+const row=document.createElement("div");
+row.className="product";
+const info=document.createElement("div");
+info.className="info";
+info.innerHTML='<div class="name"></div><div class="detail"></div><div class="price"></div>';
+info.querySelector(".name").textContent=name;
+info.querySelector(".detail").textContent=detail;
+info.querySelector(".price").textContent=price+" ₽";
+const controls=document.createElement("div");
+controls.className="controls";
+const minus=document.createElement("button");
+minus.textContent="−";
+minus.onclick=()=>changeQty(id,-1);
+const qty=document.createElement("span");
+qty.className="qty";
+qty.id="qty-"+encodeURIComponent(id);
+qty.textContent=cart[id]||0;
+const plus=document.createElement("button");
+plus.textContent="+";
+plus.onclick=()=>changeQty(id,1);
+controls.append(minus,qty,plus);
+row.append(info,controls);
+menu.appendChild(row);
+});
 });
 }
 
 function getProduct(id){
 for(const section of products){
-  for(const item of section.items){
-   if(key(item[0],item[1])===id)return item;
-  }
+for(const item of section.items){
+if(key(item[0],item[1])===id)return item;
 }
+}
+return null;
 }
 
 function changeQty(id,change){
@@ -216,85 +222,70 @@ renderCart();
 function renderCart(){
 const box=document.getElementById("cart");
 box.innerHTML="";
-let total=0,hasItems=false;
+let total=0;
+let hasItems=false;
 Object.keys(cart).forEach(id=>{
-  const item=getProduct(id);
-  if(!item)return;
-  hasItems=true;
-  const sum=item[2]*cart[id];
-  total+=sum;
-  const line=document.createElement("div");
-  line.className="cartline";
-  line.textContent=item[0]+" × "+cart[id]+" — "+sum+" ₽";
-  box.appendChild(line);
+const item=getProduct(id);
+if(!item)return;
+hasItems=true;
+const sum=item[2]*cart[id];
+total+=sum;
+const line=document.createElement("div");
+line.className="cartline";
+line.textContent=item[0]+" × "+cart[id]+" — "+sum+" ₽";
+box.appendChild(line);
 });
 if(!hasItems)box.textContent="Пока корзина пуста";
 document.getElementById("total").textContent=total;
 }
 
-function sendOrder(){
-  if(Object.keys(cart).length===0){
-    alert("Добавьте товары в корзину");
-    return;
-  }
-
-  const customer=document.getElementById("customer").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const address=document.getElementById("address").value.trim();
-
-  if(!customer||!phone||!address){
-    alert("Заполните имя, телефон и адрес доставки");
-    return;
-  }
-
-  let total=0;
-  let text="СТАМБУЛ KEBAB — НОВЫЙ ЗАКАЗ\n";
-  text+="Филиал: "+document.getElementById("branch").value+"\n";
-  text+="Имя: "+customer+"\nТелефон: "+phone+"\nАдрес: "+address+"\n\nЗаказ:\n";
-
-  Object.keys(cart).forEach(id=>{
-    const item=getProduct(id);
-    if(!item)return;
-    const sum=item[2]*cart[id];
-    total+=sum;
-    text+=item[0]+" ("+item[1]+") × "+cart[id]+" = "+sum+" ₽\n";
-  });
-
-  text+="\nИтого за товары: "+total+" ₽";
-  text+="\nДоставка: уточняется отдельно";
-
-  const comment=document.getElementById("comment").value.trim();
-  if(comment)text+="\nКомментарий: "+comment;
-
-  document.getElementById("orderText").textContent=text;
-  document.getElementById("result").style.display="block";
-
-  fetch("/api/order",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({text:text})
-  })
-  .then(response=>{
-    if(!response.ok)throw new Error("Ошибка отправки");
-    alert("Заказ отправлен в MAX!");
-  })
-  .catch(error=>{
-    alert("Заказ не отправлен. Позвоните нам.");
-    console.error(error);
-  });
-
-  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+async function sendOrder(){
+if(Object.keys(cart).length===0){
+alert("Добавьте товары в корзину");
+return;
+}
+const customer=document.getElementById("customer").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const address=document.getElementById("address").value.trim();
+if(!customer||!phone||!address){
+alert("Заполните имя, телефон и адрес доставки");
+return;
 }
 
---
+let total=0;
+let text="СТАМБУЛ KEBAB — НОВЫЙ ЗАКАЗ\n";
+text+="Филиал: "+document.getElementById("branch").value+"\n";
+text+="Имя: "+customer+"\nТелефон: "+phone+"\nАдрес: "+address+"\n\nЗаказ:\n";
 
-function copyOrder(){
-const text=document.getElementById("orderText").textContent;
-if(navigator.clipboard && navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(()=>alert("Заказ скопирован"));
-}else{
-  alert("Выделите текст заказа и скопируйте его вручную");
+Object.keys(cart).forEach(id=>{
+const item=getProduct(id);
+if(!item)return;
+const sum=item[2]*cart[id];
+total+=sum;
+text+=item[0]+" ("+item[1]+") × "+cart[id]+" = "+sum+" ₽\n";
+});
+
+text+="\nИтого за товары: "+total+" ₽";
+text+="\nДоставка: уточняется отдельно";
+const comment=document.getElementById("comment").value.trim();
+if(comment)text+="\nКомментарий: "+comment;
+
+document.getElementById("orderText").textContent=text;
+document.getElementById("result").style.display="block";
+
+try{
+const response=await fetch("/api/order",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:text})
+});
+if(!response.ok)throw new Error("Ошибка отправки");
+alert("Заказ отправлен в MAX!");
+}catch(error){
+alert("Заказ не отправлен. Проверьте подключение MAX.");
+console.error(error);
 }
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
 renderMenu();
